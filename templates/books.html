@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block bg_image %}https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80{% endblock %}
+
+{% block content %}
+<div class="subjects-container">
+    <div class="subjects-header glass-card" style="padding: 20px 40px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center;">
+        <h1 style="margin: 0; font-size: 28px;">{{ semester }} Subjects</h1>
+        <a href="/semester" class="btn btn-outline" style="padding: 8px 16px;">&larr; Back</a>
+    </div>
+
+    <div class="grid">
+        {% for subject in subjects %}
+        <div class="subject-card">
+            <div class="book-showcase">
+                <div class="css-book book-color-{{ (loop.index0 % 5) + 1 }}">
+                    <span class="css-book-title">{{ subject.name }}</span>
+                    <span class="css-book-edition">B.Tech Sem-{{ semester.split()[-1] }}</span>
+                    <div class="css-book-logo">IAR UNIVERSITY</div>
+                </div>
+            </div>
+            <div class="subject-content">
+                <div class="subject-title">{{ subject.name }}</div>
+                <div class="subject-actions">
+                    <a href="{{ url_for('static', filename='pdfs/' ~ subject.pdf_filename) if subject.pdf_exists else url_for('static', filename='pdfs/sample.pdf') }}" target="_blank" class="btn btn-accent" style="display: flex; align-items: center; justify-content: center; gap: 5px;" onclick="localStorage.setItem('lastReadBook', '{{ subject.name }}');">
+                        <span style="font-size: 16px;">👁️</span> View
+                    </a>
+                    <a href="{{ url_for('static', filename='pdfs/' ~ subject.pdf_filename) if subject.pdf_exists else url_for('static', filename='pdfs/sample.pdf') }}" download="{{ subject.name }}.pdf" class="btn" style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                        <span style="font-size: 16px;">⬇️</span> Download
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

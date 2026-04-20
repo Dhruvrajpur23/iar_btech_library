@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block bg_image %}https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80{% endblock %}
+
+{% block content %}
+<div class="form-container glass-card">
+    <h2>Student Login</h2>
+    
+    {% if message %}
+        <div class="alert-message {% if success %}alert-success{% else %}alert-error{% endif %}">
+            {{ message }}
+        </div>
+    {% endif %}
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="email">College Email</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password</label>
+            <div class="password-wrapper">
+                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required style="padding-right: 40px;">
+                <button type="button" class="password-toggle" onclick="togglePassword('password', this)" title="Show Password">👁️</button>
+            </div>
+        </div>
+        <div class="form-group" style="text-align: right; margin-top: -10px; margin-bottom: 20px;">
+            <a href="/forgot-password" style="font-size: 13px; color: var(--primary-color);">Forgot Password?</a>
+        </div>
+        
+        <button type="submit" class="btn">Login</button>
+    </form>
+    
+    <div class="form-footer">
+        Don't have an account? <a href="/register" style="color: var(--accent-color); font-weight: 500;">Register here</a>
+    </div>
+</div>
+
+<script>
+function togglePassword(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === "password") {
+        input.type = "text";
+        btn.innerHTML = "🙈";
+        btn.title = "Hide Password";
+    } else {
+        input.type = "password";
+        btn.innerHTML = "👁️";
+        btn.title = "Show Password";
+    }
+}
+</script>
+{% endblock %}

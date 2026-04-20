@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block bg_image %}https://images.unsplash.com/photo-1497633762265-9d179a990aa6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80{% endblock %}
+
+{% block content %}
+<div class="form-container glass-card" style="text-align: center; max-width: 500px; padding: 40px;">
+    
+    <form method="POST" action="/semester">
+        <div style="margin-bottom: 15px;">
+            <select name="semester" class="form-control" style="background: #ffffff; border-color: var(--card-border); font-size: 16px; padding: 12px; color: var(--text-dark);">
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5">Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+            </select>
+        </div>
+        <button type="submit" class="btn" style="width: 100%; font-size: 18px; padding: 16px; border-radius: 8px; box-shadow: 0 4px 15px rgba(106, 27, 77, 0.2);">Continue to Subjects</button>
+    </form>
+    
+    <hr style="margin: 30px 0; border: none; border-top: 1px solid rgba(0,0,0,0.05);">
+    
+    <!-- Your Reading Activity -->
+    <div style="background: #f8f9fa; border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; text-align: left; margin-bottom: 20px;">
+        <h3 style="font-size: 16px; color: var(--primary-color); margin-bottom: 12px; font-weight: 700;">Your Reading Activity</h3>
+        <p style="margin: 0 0 8px 0; font-size: 14px; color: var(--text-dark);"><strong>Total Reading Time:</strong> <span id="total-reading-time">1 hour 25 minutes</span></p>
+        <p style="margin: 0; font-size: 14px; color: var(--text-dark);"><strong>Today's Reading Time:</strong> <span id="today-reading-time">45 minutes</span></p>
+    </div>
+    
+    <!-- Last Book You Read -->
+    <div style="background: #ffffff; border: 1px solid var(--card-border); border-radius: 8px; padding: 20px; text-align: left; box-shadow: 0 2px 10px rgba(0,0,0,0.02);">
+        <h3 style="font-size: 16px; color: var(--primary-color); margin-bottom: 15px; font-weight: 700;">Last Book You Read</h3>
+        
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <div style="width: 60px; height: 80px; background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: white; font-size: 10px; font-weight: bold; text-align: center; box-shadow: 2px 2px 5px rgba(0,0,0,0.1);">
+                <span id="last-book-cover">Math-1</span>
+            </div>
+            
+            <div style="flex-grow: 1;">
+                <h4 id="last-book-name" style="margin: 0 0 5px 0; font-size: 15px; color: var(--text-dark);">Mathematics-1</h4>
+                <p id="last-book-time" style="margin: 0 0 10px 0; font-size: 12px; color: var(--text-muted);">Last opened: 10 minutes ago</p>
+                
+                <form method="POST" action="/semester">
+                    <input type="hidden" name="semester" value="Semester 1">
+                    <button type="submit" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; width: auto;">Continue Reading</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+    // Simple LocalStorage script to make the dashboard dynamic for the presentation
+    document.addEventListener("DOMContentLoaded", function() {
+        if(localStorage.getItem("lastReadBook")) {
+            document.getElementById("last-book-name").innerText = localStorage.getItem("lastReadBook");
+            document.getElementById("last-book-cover").innerText = localStorage.getItem("lastReadBook").substring(0, 6);
+        }
+        
+        if(localStorage.getItem("totalReadingTime")) {
+            document.getElementById("total-reading-time").innerText = localStorage.getItem("totalReadingTime");
+        }
+    });
+</script>
+{% endblock %}

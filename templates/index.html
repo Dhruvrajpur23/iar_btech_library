@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block bg_image %}https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80{% endblock %}
+
+{% block content %}
+<div class="hero-section glass-card">
+    <h1>IAR BTech Library Management System</h1>
+    <p>Your premium digital gateway to academic excellence. Access your semester-wise Computer Engineering subjects, study materials, and reference books anytime, anywhere.</p>
+    
+    <div class="hero-buttons">
+        {% if session.get('user') %}
+            <a href="/semester" class="btn">Access Library</a>
+            <a href="/profile" class="btn btn-outline">My Profile</a>
+        {% else %}
+            <a href="/login" class="btn">Login to Access</a>
+            <a href="/register" class="btn btn-accent">Create an Account</a>
+        {% endif %}
+    </div>
+
+    <hr style="border-color: rgba(255,255,255,0.2); margin: 40px 0;">
+
+    <div style="display: flex; gap: 30px; text-align: left; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px;">
+            <h3>📚 About the Library</h3>
+            <p style="font-size: 14px; color: #ccc;">This digital library is designed exclusively for B.Tech Computer Engineering students. Navigate through all 8 semesters easily and download standard PDF resources instantly without any hassle.</p>
+        </div>
+        <div style="flex: 1; min-width: 250px;">
+            <h3>📞 Contact Support</h3>
+            <p style="font-size: 14px; color: #ccc;">Facing issues with your account or finding a book? Reach out to the college administration or the library staff during working hours at library@iar.ac.in.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
